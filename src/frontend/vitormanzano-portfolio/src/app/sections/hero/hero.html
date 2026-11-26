@@ -1,0 +1,47 @@
+<section id="inicio" class="hero">
+  <div class="container grid">
+    <div class="intro">
+      <p class="status">
+        <span class="dot" aria-hidden="true"></span>
+        {{ profile.availability }}
+      </p>
+
+      <h1 class="name">{{ profile.name }}</h1>
+      <p class="role">{{ profile.role }}</p>
+      <p class="tagline">{{ profile.tagline }}</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#projetos">
+          Ver projetos
+          <app-icon name="arrow-down" />
+        </a>
+        <a class="btn btn-secondary" [href]="profile.resumeUrl" download>
+          <app-icon name="download" />
+          Baixar currículo
+        </a>
+        <a class="btn btn-ghost" href="#contato">Contato</a>
+      </div>
+
+      <ul class="highlights" aria-label="Destaques">
+        @for (item of profile.highlights; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <figure class="code" aria-label="Resumo do perfil em formato de código C#">
+      <div class="code-bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <em>Vitor.cs</em>
+      </div>
+      <pre><code><span class="k">public record</span> <span class="t">Vitor</span>(
+  <span class="p">Foco</span>: [<span class="s">".NET"</span>, <span class="s">"Angular"</span>],
+  <span class="p">Curso</span>: <span class="s">"Eng. de Software"</span>,
+  <span class="p">Faculdade</span>: <span class="s">"PUC-Campinas"</span>,
+  <span class="p">Formatura</span>: <span class="n">2027</span>,
+  <span class="p">Busca</span>: <span class="s">"Estágio"</span>,
+  <span class="p">Onde</span>: [<span class="s">"Campinas"</span>, <span class="s">"Remoto"</span>]
+);</code></pre>
+    </figure>
+  </div>
+</section>

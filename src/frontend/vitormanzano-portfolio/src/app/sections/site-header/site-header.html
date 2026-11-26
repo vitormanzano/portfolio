@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="container bar">
+    <a class="brand" href="#inicio" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">VM</span>
+      <span>{{ profile.shortName }}</span>
+    </a>
+
+    <nav id="site-nav" class="nav" [class.open]="menuOpen()" aria-label="Navegação principal">
+      <ul>
+        @for (link of links; track link.href) {
+          <li>
+            <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+      <a class="btn btn-primary btn-sm" [href]="profile.resumeUrl" download (click)="closeMenu()">
+        <app-icon name="download" />
+        Currículo
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle btn btn-ghost btn-sm"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-nav"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+    </button>
+  </div>
+</header>

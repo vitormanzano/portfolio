@@ -1,0 +1,116 @@
+@let p = project();
+<article class="case" [attr.aria-labelledby]="p.id + '-title'">
+  <div class="top">
+    <div class="info">
+      <p class="kicker">
+        <span class="num">{{ number() }}</span>
+        <span>{{ p.context }}</span>
+        @if (p.status) {
+          <span class="badge">{{ p.status }}</span>
+        }
+      </p>
+
+      <h3 class="title" [id]="p.id + '-title'">{{ p.name }}</h3>
+      <p class="summary">{{ p.summary }}</p>
+
+      <dl class="facts">
+        <div>
+          <dt>Meu papel</dt>
+          <dd>{{ p.role }}</dd>
+        </div>
+        <div>
+          <dt>Equipe</dt>
+          <dd>{{ p.team }}</dd>
+        </div>
+        <div>
+          <dt>Período</dt>
+          <dd>{{ p.period }}</dd>
+        </div>
+      </dl>
+
+      <ul class="chips" aria-label="Stack usada">
+        @for (tech of p.stack; track tech) {
+          <li class="chip">{{ tech }}</li>
+        }
+      </ul>
+
+      <div class="actions">
+        <a
+          class="btn btn-primary btn-sm"
+          [href]="p.repoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="github" />
+          Ver código
+        </a>
+        @if (p.demoUrl) {
+          <a
+            class="btn btn-secondary btn-sm"
+            [href]="p.demoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="external" />
+            Ver demo
+          </a>
+        }
+      </div>
+    </div>
+
+    <figure class="media">
+      @if (p.media) {
+        <img [src]="p.media.src" [alt]="p.media.alt" loading="lazy" />
+      } @else {
+        <figcaption class="media-label">Arquitetura</figcaption>
+        <ol class="diagram">
+          @for (layer of p.diagram; track layer.label) {
+            <li>
+              <span class="layer-label">{{ layer.label }}</span>
+              <span class="layer-items">
+                @for (item of layer.items; track item) {
+                  <span class="node">{{ item }}</span>
+                }
+              </span>
+            </li>
+          }
+        </ol>
+      }
+    </figure>
+  </div>
+
+  <div class="details">
+    <div class="col">
+      <section>
+        <h4>Problema</h4>
+        <p>{{ p.problem }}</p>
+      </section>
+      <section>
+        <h4>Resultado</h4>
+        <ul class="list">
+          @for (item of p.results; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+    <div class="col">
+      <section>
+        <h4>Decisões técnicas</h4>
+        <ul class="list">
+          @for (item of p.decisions; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+      <section>
+        <h4>Desafios</h4>
+        <ul class="list">
+          @for (item of p.challenges; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</article>

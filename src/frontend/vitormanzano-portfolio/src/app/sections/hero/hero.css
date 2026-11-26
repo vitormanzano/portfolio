@@ -1,0 +1,186 @@
+.hero {
+  padding-block: 88px 72px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.name {
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.role {
+  margin-top: 16px;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tagline {
+  margin-top: 16px;
+  max-width: 560px;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 32px;
+  list-style: none;
+  color: var(--muted);
+  font: 500 13px/1.5 var(--font-mono);
+}
+
+.highlights li::before {
+  content: '✓ ';
+  color: var(--ok);
+}
+
+/* Code card */
+.code {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.code-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.code-bar em {
+  margin-left: 8px;
+  font: normal 500 12px/1 var(--font-mono);
+  color: var(--muted);
+}
+
+pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font: 13.5px/1.75 var(--font-mono);
+  color: var(--ink-2);
+}
+
+.k {
+  color: #c026d3;
+}
+.t {
+  color: #0e7490;
+}
+.p {
+  color: var(--ink);
+}
+.s {
+  color: #b45309;
+}
+.n {
+  color: #15803d;
+}
+
+@media (prefers-color-scheme: dark) {
+  .k {
+    color: #f0abfc;
+  }
+  .t {
+    color: #67e8f9;
+  }
+  .s {
+    color: #fcd34d;
+  }
+  .n {
+    color: #86efac;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-block: 56px 48px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .code {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > * {
+    animation: rise 0.5s ease both;
+  }
+  .intro > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .intro > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .intro > :nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .intro > :nth-child(5) {
+    animation-delay: 0.2s;
+  }
+  .intro > :nth-child(6) {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
